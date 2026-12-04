@@ -11,8 +11,8 @@ body.bg{background:radial-gradient(ellipse at 60% 40%,#1c5931,#0f3a1e)}
 .seek{width:440px;height:470px;left:0;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,255,255,.30),rgba(255,255,255,.05));filter:blur(3px)}
 .cone{width:270px;height:470px;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.07));filter:blur(2px)}
 .col{position:absolute;bottom:70px;width:180px;display:flex;flex-direction:column-reverse;align-items:center}
-.ped{position:relative;width:130px;height:46px;background:linear-gradient(90deg,#d6b068,#f2d091 38%,#f8e3b3 62%,#d6b068);border-radius:0 0 65px 65px/0 0 15px 15px}
-.ped:before{content:"";position:absolute;left:0;top:-15px;width:100%;height:30px;border-radius:50%;background:#f8e6b8}
+.ped{position:relative;width:120px;height:52px;background:linear-gradient(90deg,#d6b068,#f2d091 38%,#f8e3b3 62%,#d6b068);border-radius:0 0 50% 50%/0 0 13px 13px}
+.ped:before{content:"";position:absolute;left:0;top:-13px;width:100%;height:26px;border-radius:50%;background:#f8e6b8}
 .fig{position:relative;z-index:2;width:52px;height:100px;margin-bottom:-4px;transform-origin:50% 100%}
 .fig img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .fig .on{opacity:0}
@@ -59,7 +59,7 @@ seeker(path);
 // cada personita
 L.forEach(({idx,t})=>{
   const col=cols[idx],ped=col.querySelector('.ped'),fig=col.querySelector('.fig'),cone=cones[idx];
-  A(ped,[{offset:0,height:'46px',width:'130px'},{offset:o(t),height:'46px',width:'130px',easing:E},{offset:o(t+.9),height:'92px',width:'150px'},{offset:1,height:'92px',width:'150px'}]);
+  A(ped,[{offset:0,height:'52px',width:'120px'},{offset:o(t),height:'52px',width:'120px',easing:E},{offset:o(t+.9),height:'98px',width:'132px'},{offset:1,height:'98px',width:'132px'}]);
   A(fig,[{offset:0,transform:'scale(1)'},{offset:o(t),transform:'scale(1)',easing:E},{offset:o(t+.9),transform:'scale(1.4)'},{offset:1,transform:'scale(1.4)'}]);
   A(fig.querySelector('.on'),[{offset:0,opacity:0},{offset:o(t+.1),opacity:0,easing:'ease-out'},{offset:o(t+.7),opacity:1},{offset:1,opacity:1}]);
   A(cone,[{offset:0,opacity:0,transform:'scaleY(.4)'},{offset:o(t-.1),opacity:0,transform:'scaleY(.4)',easing:'ease-out'},{offset:o(t+.5),opacity:1,transform:'scaleY(1)'},{offset:1,opacity:1,transform:'scaleY(1)'}]);
